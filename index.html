@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Información importante para familias · Monterrosales Homeschool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --primary: #1E4DB7;
+    --primary-dark: #0F2E6E;
+    --primary-light: #3D6FE0;
+    --accent: #25D366;
+    --accent-dark: #128C7E;
+    --warn: #FFB547;
+    --bg: #F4F7FC;
+    --card: #FFFFFF;
+    --text: #0F1B3A;
+    --text-soft: #4A5778;
+    --text-muted: #8591AC;
+    --border: #E4EAF5;
+    --shadow: 0 4px 20px rgba(30, 77, 183, 0.08);
+    --shadow-hover: 0 8px 28px rgba(30, 77, 183, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
+  }
+
+  /* ============ HEADER ============ */
+  .hero {
+    background:
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.15) 0%, transparent 50%),
+      linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 44px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero p {
+    font-size: clamp(14px, 2.5vw, 16px);
+    opacity: 0.9;
+    max-width: 580px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .hero-tag {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
+
+  /* ============ CONTAINER ============ */
+  .container {
+    max-width: 820px;
+    margin: -24px auto 0;
+    padding: 0 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .section:hover { box-shadow: var(--shadow-hover); }
+
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .section-num {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 14px rgba(30, 77, 183, 0.3);
+  }
+
+  .section-title {
+    flex: 1;
+    padding-top: 4px;
+  }
+
+  .section-title small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary-light);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(17px, 3vw, 20px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .section-body p {
+    font-size: 14.5px;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ============ BUTTON / LINK CARD ============ */
+  .btn-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #F0F5FF;
+    border: 1.5px solid #DEE8FC;
+    border-radius: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    margin-top: 12px;
+  }
+
+  .btn-link:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30, 77, 183, 0.25);
+    border-color: var(--primary);
+  }
+
+  .btn-link i.lead-icon {
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: white;
+    border-radius: 8px;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .btn-link:hover i.lead-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .btn-link .label {
+    flex: 1;
+    line-height: 1.35;
+  }
+
+  .btn-link .label small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-link:hover .label small { color: rgba(255, 255, 255, 0.75); }
+
+  .btn-link i.arrow { font-size: 12px; opacity: 0.6; }
+
+  /* WhatsApp variant */
+  .btn-link.wa {
+    background: #E8F9F0;
+    border-color: #BEEBD2;
+    color: var(--accent-dark);
+  }
+  .btn-link.wa i.lead-icon { color: var(--accent); }
+  .btn-link.wa:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+  }
+  .btn-link.wa:hover i.lead-icon { color: var(--accent); background: white; }
+
+  /* ============ STATS CARD ============ */
+  .stats {
+    background: linear-gradient(135deg, #F0F5FF 0%, #E8F9F0 100%);
+    border: 1px solid #DEE8FC;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 14px 0;
+  }
+
+  .stats-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+
+  .stats-head h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+  }
+
+  .stats-numbers {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .stats-numbers strong { color: var(--primary); font-size: 15px; }
+
+  .progress-bar {
+    height: 10px;
+    background: white;
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 30.17%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 99px;
+    position: relative;
+    transition: width 1s ease-out;
+  }
+
+  .progress-goal {
+    position: absolute;
+    top: -4px; bottom: -4px;
+    left: 95%;
+    width: 2px;
+    background: var(--warn);
+    border-radius: 2px;
+  }
+
+  .stats-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .stats-legend .goal { color: var(--warn); }
+
+  /* ============ ALERT ============ */
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #FFF8EC;
+    border-left: 3px solid var(--warn);
+    border-radius: 10px;
+    margin-top: 14px;
+  }
+
+  .alert i {
+    color: var(--warn);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .alert p {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.55;
+    margin-bottom: 0 !important;
+  }
+
+  .alert p strong { color: var(--text); }
+
+  /* ============ CONTACT LIST ============ */
+  .contact-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: #FAFBFE;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s ease;
+  }
+
+  .contact-item:hover {
+    background: white;
+    border-color: var(--accent);
+    transform: translateX(4px);
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.12);
+  }
+
+  .contact-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .contact-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contact-info .name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    line-height: 1.25;
+  }
+
+  .contact-info .role {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .contact-wa {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: white;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .contact-item:hover .contact-wa { transform: scale(1.08); }
+
+  /* ============ SCHEDULE ============ */
+  .schedule {
+    background: linear-gradient(135deg, #F0F5FF 0%, #E8EEFF 100%);
+    border: 1px solid #DEE8FC;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-top: 16px;
+  }
+
+  .schedule h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .schedule h3 i { color: var(--primary); }
+
+  .schedule-days {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .schedule-country {
+    background: white;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .schedule-country .flag {
+    font-size: 20px;
+    margin-right: 6px;
+  }
+
+  .schedule-country .name {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .schedule-country .time {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* ============ RECTOR CARD ============ */
+  .rector-card {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 26px;
+    border-radius: 18px;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .rector-card .avatar-lg {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    font-size: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .rector-card small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .rector-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .rector-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 99px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    transition: all 0.25s ease;
+  }
+
+  .rector-card a:hover {
+    background: white;
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    color: var(--text-muted);
+  }
+
+  footer .heart {
+    font-size: 24px;
+    color: #FF6B9D;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  footer p {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  footer p strong {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .section { padding: 22px 18px; }
+    .section-head { gap: 12px; }
+    .section-num { width: 38px; height: 38px; font-size: 15px; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .btn-link { padding: 12px 14px; gap: 10px; }
+    .btn-link i.lead-icon { width: 32px; height: 32px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge"><i class="fa-solid fa-envelope-open-text"></i>Léeme, soy importante</div>
+  <h1>Información importante para las familias</h1>
+  <p>Queremos fortalecer nuestra comunicación y brindarte una atención más organizada y eficiente.</p>
+  <div class="hero-tag"><i class="fa-solid fa-school"></i>Monterrosales Homeschool</div>
+</header>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- 1. FORTALECIMIENTO DE COMUNICACIÓN -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title">
+        <small>Comunicación</small>
+        <h2>📲 Fortalecimiento de comunicación</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>Compartimos una actualización que nos ayudará a organizarnos mejor y brindarte una mejor atención.</p>
+      <a class="btn-link" href="https://drive.google.com/file/d/1oPJeYAb8W-T07-xdYsNDY-tG5sj34pYr/view?usp=sharing" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf lead-icon"></i>
+        <span class="label">Instructivo de uso de Wasapi 2.0<small>Descárgalo en Google Drive</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. CANAL OFICIAL DE WHATSAPP -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title">
+        <small>Canal oficial</small>
+        <h2>👂🏻 Canal oficial de WhatsApp</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>Hemos creado este canal para <strong>centralizar comunicados</strong> y dejar los grupos solo para temas pedagógicos.</p>
+
+      <div class="stats">
+        <div class="stats-head">
+          <h3>Familias vinculadas</h3>
+          <div class="stats-numbers"><strong>3.017</strong> / 30,17%</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+          <div class="progress-goal"></div>
+        </div>
+        <div class="stats-legend">
+          <span>Actual · 30,17%</span>
+          <span class="goal">Meta · 95%</span>
+        </div>
+      </div>
+
+      <div class="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <p><strong>Es primordial que te unas.</strong> Por medio de los grupos ya no compartiremos eventos ni comunicados generales. Este será el <strong>único medio oficial</strong> para mantenerte informado.</p>
+      </div>
+
+      <a class="btn-link wa" href="https://whatsapp.com/channel/0029Vb7dmXYEAKWMD0KhCR3z" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp lead-icon"></i>
+        <span class="label">Únete al canal oficial<small>WhatsApp Channel · Monterrosales</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. SERVICIOS E INFORMACIÓN -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title">
+        <small>Servicios</small>
+        <h2>🗂️ Servicios e información</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>En la descripción de los grupos encontrarás: <strong>instructivos, directorio, atención a familias, horarios, tutorías, Learning Center y PQRS</strong>.</p>
+      <a class="btn-link" href="https://sites.google.com/colegiomonterrosales.edu.co/site-instructivos/inicio" target="_blank" rel="noopener">
+        <i class="fa-solid fa-folder-open lead-icon"></i>
+        <span class="label">Ir al sitio de instructivos<small>sites.google.com/colegiomonterrosales.edu.co</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. DIRECTORIO INSTITUCIONAL -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title">
+        <small>Directorio</small>
+        <h2>📘 Directorio institucional</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <a class="btn-link" href="https://sites.google.com/monterrosaleshomeschool.edu.co/directorioinstitucional2/inicio" target="_blank" rel="noopener">
+        <i class="fa-solid fa-book lead-icon"></i>
+        <span class="label">Consultar el directorio completo<small>monterrosaleshomeschool.edu.co</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+
+      <p style="margin-top: 20px; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: 0.3px; text-transform: uppercase;">Contactos directos por área</p>
+
+      <div class="contact-list">
+
+        <a class="contact-item" href="https://wa.me/573217865844" target="_blank" rel="noopener">
+          <div class="contact-avatar">MA</div>
+          <div class="contact-info">
+            <span class="name">María Alejandra</span>
+            <span class="role">Learning Center</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573202901467" target="_blank" rel="noopener">
+          <div class="contact-avatar">GH</div>
+          <div class="contact-info">
+            <span class="name">Gina Herrera</span>
+            <span class="role">Calificaciones</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573132828768" target="_blank" rel="noopener">
+          <div class="contact-avatar">LB</div>
+          <div class="contact-info">
+            <span class="name">Lina Boada</span>
+            <span class="role">Contenido pedagógico pregrabado</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573132845099" target="_blank" rel="noopener">
+          <div class="contact-avatar">ET</div>
+          <div class="contact-info">
+            <span class="name">Emerson Toledo</span>
+            <span class="role">Clases en vivo (sincrónicas)</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573132839980" target="_blank" rel="noopener">
+          <div class="contact-avatar">LC</div>
+          <div class="contact-info">
+            <span class="name">Lisette Cifuentes</span>
+            <span class="role">Contratos, homologación y aceleración</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573132835023" target="_blank" rel="noopener">
+          <div class="contact-avatar">TB</div>
+          <div class="contact-info">
+            <span class="name">Tannia Barato</span>
+            <span class="role">Dirección académica · Jardín a Quinto</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573132837624" target="_blank" rel="noopener">
+          <div class="contact-avatar">DV</div>
+          <div class="contact-info">
+            <span class="name">Daniela Vásquez</span>
+            <span class="role">Dirección académica · Sexto a Octavo</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573202848250" target="_blank" rel="noopener">
+          <div class="contact-avatar">AV</div>
+          <div class="contact-info">
+            <span class="name">Ángela Varela</span>
+            <span class="role">Dirección académica · Noveno a Once</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/573202881052" target="_blank" rel="noopener">
+          <div class="contact-avatar">JC</div>
+          <div class="contact-info">
+            <span class="name">Julieta Cortés</span>
+            <span class="role">Retiros y retenciones</span>
+          </div>
+          <div class="contact-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SOPORTE PLATAFORMA MATTILDA -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title">
+        <small>Pagos</small>
+        <h2>💲 Soporte plataforma Mattilda — Zona de pagos</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <a class="btn-link wa" href="https://wa.me/576015143753" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp lead-icon"></i>
+        <span class="label">Soporte por WhatsApp<small>+57 601 514 3753</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+      <a class="btn-link" href="https://familia.mattilda.io/login" target="_blank" rel="noopener">
+        <i class="fa-solid fa-right-to-bracket lead-icon"></i>
+        <span class="label">Acceso a la plataforma<small>familia.mattilda.io/login</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+      <a class="btn-link" href="https://youtu.be/OCphpm_GM2I" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube lead-icon" style="color: #FF0000;"></i>
+        <span class="label">Video tutorial<small>Cómo usar la zona de pagos</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. RECTOR -->
+  <section class="section" style="padding: 22px;">
+    <div class="section-head" style="margin-bottom: 8px;">
+      <div class="section-num">6</div>
+      <div class="section-title">
+        <small>Rectoría</small>
+        <h2>👨‍🏫 Rector</h2>
+      </div>
+    </div>
+    <div class="rector-card">
+      <div class="avatar-lg"><i class="fa-solid fa-user-tie"></i></div>
+      <small>Rector</small>
+      <h3>Daniel Rivero</h3>
+      <a href="https://wa.me/573204614625" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- HORARIOS -->
+  <section class="section">
+    <div class="schedule">
+      <h3><i class="fa-regular fa-calendar"></i>Horarios de atención en grupos</h3>
+      <p class="schedule-days">Martes y miércoles</p>
+      <div class="schedule-grid">
+        <div class="schedule-country">
+          <span class="flag">🇨🇴</span>
+          <span class="name">Colombia</span>
+          <span class="time">7:30 a.m. – 4:00 p.m.</span>
+        </div>
+        <div class="schedule-country">
+          <span class="flag">🇲🇽</span>
+          <span class="name">México</span>
+          <span class="time">6:30 a.m. – 3:30 p.m.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span class="heart">💙</span>
+  <p>Con aprecio,<br/><strong>Equipo Monterrosales Homeschool</strong></p>
+</footer>
+
+<script>
+  // Animate progress bar on load
+  window.addEventListener('load', () => {
+    const fill = document.querySelector('.progress-fill');
+    fill.style.width = '0%';
+    requestAnimationFrame(() => {
+      setTimeout(() => { fill.style.width = '30.17%'; }, 300);
+    });
+  });
+</script>
+
+</body>
+</html>
